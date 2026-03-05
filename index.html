@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GadiWallah — Where Your Car Gets Expert Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --charcoal: #111111;
+    --dark: #1A1A1A;
+    --mid: #242424;
+    --border: rgba(201,168,76,0.2);
+    --text: #E8E0D0;
+    --muted: rgba(232,224,208,0.55);
+    --white: #FDFAF4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.15s ease;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content:'';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.4;
+  }
+
+  /* ═══ NAVIGATION ═══ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    padding: 16px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-logo .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* ═══ HERO ═══ */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    animation: fadeInUp 0.8s 0.15s ease both;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    font-weight: 300;
+    animation: fadeInUp 0.8s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    animation: fadeInUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,76,0.3); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(232,224,208,0.25);
+    padding: 16px 36px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    animation: fadeInUp 0.8s 0.6s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 400; letter-spacing: 0.05em; }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1200 0%, #0a0a0a 50%, #0d0a00 100%);
+  }
+  .hero-car-svg {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 600px;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 30px 60px rgba(201,168,76,0.15));
+  }
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 1;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeInUp 1s 1s ease both;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--white);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  /* ═══ SECTION SHARED ═══ */
+  section { padding: 120px 60px; position: relative; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ═══ TICKER ═══ */
+  .ticker {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 40px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .ticker-dot { width: 4px; height: 4px; background: var(--black); border-radius: 50%; opacity: 0.5; }
+
+  /* ═══ ABOUT STRIP ═══ */
+  #about {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 60px;
+  }
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 1.02rem;
+    margin-top: 24px;
+    font-weight: 300;
+  }
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .pillar {
+    background: var(--dark);
+    padding: 32px;
+    transition: background 0.3s;
+  }
+  .pillar:hover { background: var(--mid); }
+  .pillar-icon {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .pillar h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .pillar p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ═══ SERVICES ═══ */
+  #services { background: var(--black); }
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+    gap: 40px;
+  }
+  .services-desc {
+    max-width: 340px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--charcoal);
+    padding: 44px 36px;
+    position: relative;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    cursor: none;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: var(--dark); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .service-card p {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .service-arrow {
+    position: absolute;
+    bottom: 28px; right: 28px;
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-arrow {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  /* ═══ HOW IT WORKS ═══ */
+  #how {
+    background: var(--charcoal);
+    padding: 120px 60px;
+  }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 72px;
+    position: relative;
+  }
+  .how-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: calc(10% + 20px);
+    right: calc(10% + 20px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold), var(--gold), transparent);
+    z-index: 0;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-circle {
+    width: 80px; height: 80px;
+    background: var(--dark);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .step:hover .step-circle {
+    background: var(--gold);
+    box-shadow: 0 0 30px rgba(201,168,76,0.4);
+  }
+  .step-num {
+    position: absolute;
+    top: -6px; right: -6px;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    border-radius: 50%;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .step p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ═══ PRICING ═══ */
+  #pricing { background: var(--black); }
+  .pricing-tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    width: fit-content;
+    margin: 48px 0 60px;
+    overflow: hidden;
+  }
+  .tab-btn {
+    padding: 12px 28px;
+    background: var(--charcoal);
+    border: none;
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .tab-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .pricing-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .pricing-table thead tr {
+    background: var(--dark);
+  }
+  .pricing-table th {
+    padding: 20px 24px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+  }
+  .pricing-table td {
+    padding: 18px 24px;
+    font-size: 0.9rem;
+    color: var(--text);
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    vertical-align: middle;
+  }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table tbody tr {
+    background: var(--charcoal);
+    transition: background 0.2s;
+  }
+  .pricing-table tbody tr:hover { background: var(--dark); }
+  .price-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .price-small { font-size: 0.75rem; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .badge-bike { background: rgba(100,180,255,0.15); color: #64b4ff; border: 1px solid rgba(100,180,255,0.3); }
+  .badge-car { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--border); }
+
+  /* ═══ SUBSCRIPTION PLANS ═══ */
+  #plans { background: var(--charcoal); }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .plan-card {
+    background: var(--dark);
+    padding: 52px 40px;
+    position: relative;
+    transition: all 0.4s;
+    cursor: none;
+  }
+  .plan-card.featured {
+    background: linear-gradient(145deg, #1a1600 0%, #141000 100%);
+    border: 1px solid rgba(201,168,76,0.35);
+    transform: scale(1.02);
+    z-index: 2;
+  }
+  .plan-badge {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+  .plan-tier {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .plan-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .plan-duration {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-price {
+    margin-bottom: 32px;
+  }
+  .plan-price .from { font-size: 0.8rem; color: var(--muted); }
+  .plan-price .amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .plan-price .currency { font-size: 1.4rem; vertical-align: top; margin-top: 8px; display: inline-block; }
+  .plan-price .period { font-size: 0.8rem; color: var(--muted); }
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.87rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .plan-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .plan-cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    background: transparent;
+    cursor: none;
+  }
+  .plan-cta:hover, .plan-card.featured .plan-cta {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* ═══ VEHICLE SELECTOR ═══ */
+  .vehicle-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--border);
+    width: fit-content;
+    padding: 2px;
+    margin: 48px 0 20px;
+  }
+  .vtog {
+    padding: 10px 24px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: none;
+    transition: all 0.3s;
+    border-radius: 1px;
+  }
+  .vtog.active { background: var(--gold); color: var(--black); font-weight: 600; }
+
+  /* ═══ WASHING PACKAGES ═══ */
+  .wash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+  }
+  .wash-card {
+    background: var(--charcoal);
+    padding: 40px 32px;
+    transition: all 0.3s;
+  }
+  .wash-card:hover { background: var(--dark); }
+  .wash-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .wash-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 28px; min-height: 48px; }
+  .wash-price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .wash-price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .wash-price-item .label { color: var(--muted); }
+  .wash-price-item .val { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; }
+  .wash-features { margin: 20px 0; display: flex; flex-direction: column; gap: 8px; }
+  .wash-feat { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .wash-feat::before { content: '·'; color: var(--gold); font-size: 1.2rem; }
+
+  /* ═══ BREAKDOWN / RSA ═══ */
+  .rsa-banner {
+    background: linear-gradient(135deg, #0f0900 0%, #1a0f00 50%, #0a0800 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 72px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rsa-banner::before {
+    content: '24/7';
+    position: absolute;
+    right: -30px; top: -40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14rem;
+    font-weight: 700;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .rsa-banner h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  .rsa-banner h3 em { color: var(--gold); font-style: italic; }
+  .rsa-banner p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 480px; }
+  .rsa-stats { display: flex; gap: 40px; margin-top: 32px; }
+  .rsa-stat .n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .rsa-stat .l { font-size: 0.75rem; color: var(--muted); }
+  .rsa-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    font-weight: 300;
+    text-align: center;
+    line-height: 1;
+    opacity: 0.8;
+  }
+  .rsa-number small { display: block; font-size: 0.9rem; color: var(--muted); font-family: 'Outfit', sans-serif; font-weight: 400; margin-top: 8px; }
+
+  /* ═══ TECH & OPS ═══ */
+  #tech {
+    background: var(--black);
+    padding: 120px 60px;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 72px;
+  }
+  .tech-visual {
+    position: relative;
+    height: 500px;
+  }
+  .phone-mockup {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 240px;
+    background: var(--charcoal);
+    border: 2px solid var(--border);
+    border-radius: 32px;
+    padding: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(201,168,76,0.06);
+  }
+  .phone-screen {
+    background: #0f0f0f;
+    border-radius: 20px;
+    padding: 20px 16px;
+    min-height: 400px;
+  }
+  .chat-bubble {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    max-width: 85%;
+    animation: fadeInUp 0.5s ease both;
+  }
+  .chat-in {
+    background: var(--dark);
+    color: var(--text);
+    border-radius: 12px 12px 12px 2px;
+    border: 1px solid var(--border);
+  }
+  .chat-out {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    margin-left: auto;
+    border-radius: 12px 12px 2px 12px;
+    border: 1px solid rgba(201,168,76,0.25);
+    text-align: right;
+  }
+  .chat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .tech-features { display: flex; flex-direction: column; gap: 32px; }
+  .tech-feat {
+    display: flex;
+    gap: 20px;
+    padding: 28px;
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .tech-feat:hover { background: var(--dark); border-color: rgba(201,168,76,0.35); }
+  .tech-feat-icon {
+    width: 48px; height: 48px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .tech-feat h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .tech-feat p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ═══ TEAM ═══ */
+  #team { background: var(--charcoal); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .team-card {
+    background: var(--dark);
+    padding: 40px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0;
+    background: linear-gradient(0deg, rgba(201,168,76,0.06) 0%, transparent 100%);
+    transition: height 0.4s;
+  }
+  .team-card:hover::before { height: 100%; }
+  .team-avatar {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--black);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .team-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .team-role { font-size: 0.75rem; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  .team-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ═══ TESTIMONIALS ═══ */
+  #testimonials { background: var(--black); padding: 120px 60px; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .testimonial {
+    background: var(--charcoal);
+    padding: 44px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .testimonial:hover { background: var(--dark); }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 0.8;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .testimonial p {
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+  .t-author { display: flex; align-items: center; gap: 14px; }
+  .t-avatar {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+  }
+  .t-name { font-weight: 500; font-size: 0.9rem; color: var(--white); }
+  .t-info { font-size: 0.75rem; color: var(--muted); }
+  .t-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; }
+
+  /* ═══ BOOKING / CONTACT ═══ */
+  #booking {
+    background: linear-gradient(135deg, #0c0800 0%, #0a0a0a 50%, #0e0900 100%);
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .booking-form {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    padding: 52px 44px;
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .form-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 36px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-control {
+    width: 100%;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 13px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-control:focus { border-color: var(--gold); }
+  .form-control option { background: var(--dark); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,168,76,0.3); }
+  .contact-info { display: flex; flex-direction: column; gap: 36px; }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--white);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .contact-info h3 em { font-style: italic; color: var(--gold); }
+  .contact-info > p { font-size: 1rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: rgba(201,168,76,0.05);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .c-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .c-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .c-val { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+  .payment-methods {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .pay-badge {
+    padding: 6px 14px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ═══ FOOTER ═══ */
+  footer {
+    background: #050505;
+    border-top: 1px solid var(--border);
+    padding: 80px 60px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .footer-brand p { color: var(--muted); font-size: 0.87rem; line-height: 1.7; margin-top: 16px; max-width: 300px; }
+  .footer-col h5 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.87rem;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 0.78rem; color: rgba(232,224,208,0.3); }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  /* ═══ ANIMATIONS ═══ */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-18px) rotate(1deg); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollLine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes chatIn1 { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(32px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* HAMBURGER */
+  .nav-hamburger { display: none; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+    nav.scrolled { padding: 14px 30px; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 30px 60px; }
+    .hero-right { display: none; }
+    #about { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .how-steps { grid-template-columns: repeat(3, 1fr); }
+    .how-steps::before { display: none; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .plan-card.featured { transform: none; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .booking-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .tech-visual { display: none; }
+    section { padding: 80px 30px; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .rsa-banner { grid-template-columns: 1fr; gap: 24px; }
+    .wash-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🚗</div>
+    GadiWallah</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Now serving in Kolkata</div>
+    <h1 class="hero-h1">
+      Where Your Car<br>
+      <em>Gets</em><br>
+      Expert Service.
+    </h1>
+    <p class="hero-sub">
+      GadiWalah brings professional car servicing, detailing, driver supply, and roadside assistance directly to your doorstep — no garage visits, no hassle.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book a Service</a>
+      <a href="#services" class="btn-ghost">
+        Explore Services
+        <span style="font-size:1.1rem">↓</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">9+</span>
+        <span class="stat-label">Core Services</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">RSA Support</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Doorstep</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-glow"></div>
+      <svg class="hero-car-svg" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Car body -->
+        <rect x="80" y="200" width="640" height="120" rx="24" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Roof -->
+        <path d="M200 200 L270 120 Q400 90 530 120 L600 200Z" fill="#242424" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Windows -->
+        <path d="M280 200 L300 135 Q380 115 420 115 Q460 115 490 135 L510 200Z" fill="#0A0A0A" opacity="0.8"/>
+        <line x1="395" y1="200" x2="395" y2="115" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+        <!-- Wheels -->
+        <circle cx="200" cy="320" r="60" fill="#111" stroke="#C9A84C" stroke-width="2"/>
+        <circle cx="200" cy="320" r="38" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+        <circle cx="200" cy="320" r="16" fill="#C9A84C" opacity="0.4"/>
+        <circle cx="600" cy="320" r="60" fill="#111" stroke="#C9A84C" stroke-width="2"/>
+        <circle cx="600" cy="320" r="38" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+        <circle cx="600" cy="320" r="16" fill="#C9A84C" opacity="0.4"/>
+        <!-- Headlight -->
+        <rect x="90" y="220" width="60" height="28" rx="6" fill="#C9A84C" opacity="0.8"/>
+        <rect x="90" y="220" width="60" height="28" rx="6" fill="url(#headlightGlow)" opacity="0.6"/>
+        <!-- Tail light -->
+        <rect x="650" y="220" width="50" height="28" rx="6" fill="#C9A84C" opacity="0.6"/>
+        <!-- Door lines -->
+        <line x1="395" y1="200" x2="395" y2="315" stroke="#C9A84C" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+        <line x1="260" y1="250" x2="395" y2="250" stroke="#C9A84C" stroke-width="0.8" opacity="0.2"/>
+        <line x1="395" y1="250" x2="530" y2="250" stroke="#C9A84C" stroke-width="0.8" opacity="0.2"/>
+        <!-- Shine line -->
+        <path d="M280 160 Q400 140 510 160" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" fill="none"/>
+        <!-- Ground shadow -->
+        <ellipse cx="400" cy="380" rx="300" ry="12" fill="rgba(201,168,76,0.05)"/>
+        <!-- Sparkle dots -->
+        <circle cx="680" cy="150" r="3" fill="#C9A84C" opacity="0.7"/>
+        <circle cx="710" cy="180" r="1.5" fill="#C9A84C" opacity="0.4"/>
+        <circle cx="120" cy="140" r="2" fill="#C9A84C" opacity="0.5"/>
+        <defs>
+          <radialGradient id="headlightGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5CC" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Premium Car Wash <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Driver Supply <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Doorstep Servicing <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Car Rental <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Health Check <span class="ticker-dot"></span></span>
+    <span class="ticker-item">RSA 24/7 <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Scrap Collection <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Used Car Trading <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Premium Car Wash <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Driver Supply <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Doorstep Servicing <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Car Rental <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Health Check <span class="ticker-dot"></span></span>
+    <span class="ticker-item">RSA 24/7 <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Scrap Collection <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Used Car Trading <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-label">Our Philosophy</div>
+    <h2 class="section-title">Where <em>Convenience</em><br>Meets Excellence</h2>
+    <p>GadiWalah was born from a simple idea: your car shouldn't have to go to the garage — the garage should come to you. We bring trained technicians, professional drivers, and a complete suite of automotive services directly to your home, office, or wherever your vehicle is parked.</p>
+    <p>Transparency, trust, and technology drive every interaction we have with our customers. No hidden charges. No unnecessary repairs. Just honest, high-quality automotive care.</p>
+  </div>
+  <div class="about-pillars reveal">
+    <div class="pillar">
+      <span class="pillar-icon">🛡️</span>
+      <h4>Fully Verified</h4>
+      <p>All technicians and drivers undergo police verification, license checks, and background screening before onboarding.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">📍</span>
+      <h4>Real-Time Tracking</h4>
+      <p>GPS-enabled tracking for every service call. Know exactly where our team is at all times.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">💎</span>
+      <h4>Premium Products</h4>
+      <p>We use only pH-neutral, manufacturer-approved chemicals and genuine spare parts — opened in front of you.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">🤝</span>
+      <h4>Zero Hidden Costs</h4>
+      <p>Every charge is discussed and approved before work begins. Digital invoices sent instantly upon completion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">9 Services,<br>One <em>Platform</em></h2>
+    </div>
+    <p class="services-desc">From routine washing to emergency breakdown assistance — every automotive need, handled at your location, on your schedule.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- 1 -->
+    <div class="service-card reveal">
+      <div class="service-number">01 / 09</div>
+      <div class="service-icon">✨</div>
+      <h3>Premium Washing & Detailing</h3>
+      <p>Waterless or minimal-water exterior wash, deep interior vacuuming, dashboard polishing, and anti-bacterial sanitization at your doorstep.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 2 -->
+    <div class="service-card reveal">
+      <div class="service-number">02 / 09</div>
+      <div class="service-icon">🧑‍✈️</div>
+      <h3>Professional Driver Supply</h3>
+      <p>Police-verified, licensed drivers on daily, weekly, or monthly contracts. GPS-tracked trips with full accountability for every journey.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 3 -->
+    <div class="service-card reveal">
+      <div class="service-number">03 / 09</div>
+      <div class="service-icon">🚗</div>
+      <h3>Car Rental</h3>
+      <p>Chauffeur-driven or self-drive rental options across Hatchback, Sedan, and SUV categories. Fully insured with GPS tracking included.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 4 -->
+    <div class="service-card reveal">
+      <div class="service-number">04 / 09</div>
+      <div class="service-icon">🔧</div>
+      <h3>Doorstep Servicing</h3>
+      <p>Oil changes, brake checks, fluid top-ups, and routine maintenance performed at your home or office. Standard parts with warranty.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 5 -->
+    <div class="service-card reveal">
+      <div class="service-number">05 / 09</div>
+      <div class="service-icon">🏥</div>
+      <h3>Car Health Check</h3>
+      <p>Computerized 20 to 45-point diagnostic inspections with a color-coded digital report (Red/Yellow/Green) delivered directly to you.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 6 -->
+    <div class="service-card reveal">
+      <div class="service-number">06 / 09</div>
+      <div class="service-icon">🔄</div>
+      <h3>Pick-up & Drop-off</h3>
+      <p>We collect your vehicle, service it at an authorized center, and return it to you. Full insurance coverage from pick-up to delivery.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 7 -->
+    <div class="service-card reveal">
+      <div class="service-number">07 / 09</div>
+      <div class="service-icon">🚨</div>
+      <h3>Emergency Breakdown Assistance</h3>
+      <p>24/7 RSA — call our helpline, and a technician reaches you within 30–45 minutes. Battery jump, flat tyre, towing, and more.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 8 -->
+    <div class="service-card reveal">
+      <div class="service-number">08 / 09</div>
+      <div class="service-icon">♻️</div>
+      <h3>Scrap Vehicle Collection</h3>
+      <p>Eco-friendly collection of cancelled or 15+ year old vehicles with fair scrap valuation, full legal documentation, and Certificate of Destruction.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- 9 -->
+    <div class="service-card reveal">
+      <div class="service-number">09 / 09</div>
+      <div class="service-icon">🤝</div>
+      <h3>Used Car Trading</h3>
+      <p>Trusted buy/sell mediation for pre-owned vehicles. Expert valuation, legal documentation, secure payment transfer, and ownership handover handled entirely by us.</p>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- RSA Banner -->
+  <div class="rsa-banner reveal">
+    <div>
+      <h3>Stranded on the Road?<br><em>We're Already on the Way.</em></h3>
+      <p>Our 24/7 Roadside Assistance team responds within 60 seconds of your call and reaches your location in under 45 minutes — day or night.</p>
+      <div class="rsa-stats">
+        <div class="rsa-stat">
+          <div class="n">60s</div>
+          <div class="l">Call Answer Time</div>
+        </div>
+        <div class="rsa-stat">
+          <div class="n">45min</div>
+          <div class="l">On-Site Arrival</div>
+        </div>
+        <div class="rsa-stat">
+          <div class="n">24/7</div>
+          <div class="l">Always Available</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="rsa-number">
+        ₹300<br>
+        <small>Battery Jump-Start</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section id="how">
+  <div class="section-label reveal">Process</div>
+  <h2 class="section-title reveal">How It Works —<br>Effortlessly <em>Simple</em></h2>
+
+  <div class="how-steps">
+    <div class="step reveal">
+      <div class="step-circle">
+        💬
+        <span class="step-num">1</span>
+      </div>
+      <h4>Message Us</h4>
+      <p>Reach out via WhatsApp or call. Select your service and share your location and vehicle details.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">
+        ✅
+        <span class="step-num">2</span>
+      </div>
+      <h4>Confirm & Price</h4>
+      <p>Receive instant confirmation with a final quote, technician profile, and estimated arrival time.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">
+        🛠️
+        <span class="step-num">3</span>
+      </div>
+      <h4>We Come to You</h4>
+      <p>Our verified technician arrives at your doorstep with all necessary equipment and premium products.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">
+        🔍
+        <span class="step-num">4</span>
+      </div>
+      <h4>Quality Check</h4>
+      <p>Every job is inspected before completion. Photo documentation provided for your records.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">
+        📄
+        <span class="step-num">5</span>
+      </div>
+      <h4>Pay & Rate</h4>
+      <p>Digital invoice sent on WhatsApp. Pay via UPI or cash. Share your feedback to help us improve.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section id="pricing">
+  <div class="section-label reveal">Transparent Pricing</div>
+  <h2 class="section-title reveal">Clear Rates,<br>No <em>Surprises</em></h2>
+
+  <div class="pricing-tabs">
+    <button class="tab-btn active" onclick="switchTab('wash')">Washing & Detailing</button>
+    <button class="tab-btn" onclick="switchTab('service')">Routine Servicing</button>
+    <button class="tab-btn" onclick="switchTab('driver')">Driver Supply</button>
+    <button class="tab-btn" onclick="switchTab('rental')">Car Rental</button>
+    <button class="tab-btn" onclick="switchTab('health')">Health Check</button>
+  </div>
+
+  <!-- WASHING -->
+  <div id="tab-wash" class="tab-content active">
+    <div class="wash-grid">
+      <div class="wash-card reveal">
+        <div class="wash-name">Express Wash</div>
+        <p class="wash-desc">Exterior foam wash, tyre clean, interior mat vacuuming. Fast and affordable everyday refresh.</p>
+        <div class="wash-features">
+          <span class="wash-feat">Exterior foam wash</span>
+          <span class="wash-feat">Tyre & wheel rim clean</span>
+          <span class="wash-feat">Interior mat vacuum</span>
+        </div>
+        <div class="wash-price-row">
+          <div class="wash-price-item"><span class="label">🏍 Bike</span><span class="val">₹99</span></div>
+          <div class="wash-price-item"><span class="label">🚗 Hatchback</span><span class="val">₹299</span></div>
+          <div class="wash-price-item"><span class="label">🚙 Sedan / Compact SUV</span><span class="val">₹349</span></div>
+          <div class="wash-price-item"><span class="label">🛻 MPV / Large SUV</span><span class="val">₹399</span></div>
+        </div>
+      </div>
+      <div class="wash-card reveal">
+        <div class="wash-name">Standard Clean</div>
+        <p class="wash-desc">Express wash plus deep interior vacuuming, dashboard cleaning, and glass polish.</p>
+        <div class="wash-features">
+          <span class="wash-feat">Everything in Express</span>
+          <span class="wash-feat">Deep interior vacuum</span>
+          <span class="wash-feat">Dashboard wipe-down</span>
+          <span class="wash-feat">Glass polish</span>
+        </div>
+        <div class="wash-price-row">
+          <div class="wash-price-item"><span class="label">🏍 Bike</span><span class="val">₹199</span></div>
+          <div class="wash-price-item"><span class="label">🚗 Hatchback</span><span class="val">₹599</span></div>
+          <div class="wash-price-item"><span class="label">🚙 Sedan / Compact SUV</span><span class="val">₹699</span></div>
+          <div class="wash-price-item"><span class="label">🛻 MPV / Large SUV</span><span class="val">₹799</span></div>
+        </div>
+      </div>
+      <div class="wash-card reveal" style="background: linear-gradient(145deg, #141000, #1a1600); border: 1px solid rgba(201,168,76,0.3);">
+        <div class="wash-name" style="color: var(--gold);">Premium Detailing</div>
+        <p class="wash-desc">Complete hygiene service with anti-viral sanitization, tyre & dashboard polishing.</p>
+        <div class="wash-features">
+          <span class="wash-feat">Everything in Standard</span>
+          <span class="wash-feat">Anti-viral sanitization</span>
+          <span class="wash-feat">Tyre & dashboard polish</span>
+          <span class="wash-feat">pH-neutral chemicals</span>
+        </div>
+        <div class="wash-price-row">
+          <div class="wash-price-item"><span class="label">🏍 Bike</span><span class="val">₹349</span></div>
+          <div class="wash-price-item"><span class="label">🚗 Hatchback</span><span class="val">₹899</span></div>
+          <div class="wash-price-item"><span class="label">🚙 Sedan / Compact SUV</span><span class="val">₹999</span></div>
+          <div class="wash-price-item"><span class="label">🛻 MPV / Large SUV</span><span class="val">₹1,099</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--white); margin-bottom:8px; font-weight:500;">Monthly Wash <em style="color:var(--gold);font-style:italic;">Subscriptions</em></h3>
+      <p style="color:var(--muted); font-size:0.87rem; margin-bottom:24px;">Daily exterior wipe-down included. Interior vacuum once weekly.</p>
+      <table class="pricing-table">
+        <thead><tr>
+          <th>Frequency</th>
+          <th>Sessions / Month</th>
+          <th>Bike</th>
+          <th>Hatchback</th>
+          <th>Sedan / Compact SUV</th>
+          <th>MPV / 7-Seater</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>6 Days / Week</td><td>26 times</td><td class="price-tag">₹749</td><td class="price-tag">₹1,299</td><td class="price-tag">₹1,599</td><td class="price-tag">₹1,899</td></tr>
+          <tr><td>5 Days / Week</td><td>24 times</td><td class="price-tag">₹649</td><td class="price-tag">₹1,099</td><td class="price-tag">₹1,359</td><td class="price-tag">₹1,599</td></tr>
+          <tr><td>4 Days / Week</td><td>17 times</td><td class="price-tag">₹549</td><td class="price-tag">₹849</td><td class="price-tag">₹1,099</td><td class="price-tag">₹1,299</td></tr>
+          <tr><td>3 Days / Week</td><td>13 times</td><td class="price-tag">₹399</td><td class="price-tag">₹649</td><td class="price-tag">₹849</td><td class="price-tag">₹999</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SERVICING -->
+  <div id="tab-service" class="tab-content">
+    <table class="pricing-table">
+      <thead><tr>
+        <th>Service</th><th>Bike</th><th>Hatchback / Small SUV</th><th>Sedan / Compact SUV</th><th>MPV / 7-Seater</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Oil & Filter Change</td><td class="price-tag">₹799</td><td class="price-tag">₹1,499</td><td class="price-tag">₹1,699</td><td class="price-tag">₹1,899</td></tr>
+        <tr><td>Brake System Check & Adjustment</td><td class="price-tag">₹399</td><td class="price-tag">₹699</td><td class="price-tag">₹799</td><td class="price-tag">₹899</td></tr>
+        <tr><td>Fluid Top-up & Visual Check</td><td class="price-tag">₹199</td><td class="price-tag">₹349</td><td class="price-tag">₹399</td><td class="price-tag">₹499</td></tr>
+        <tr><td>Tyre & Wheel Check + Rotation</td><td class="price-tag">₹299</td><td class="price-tag">₹499</td><td class="price-tag">₹599</td><td class="price-tag">₹699</td></tr>
+        <tr><td>Battery & Electrical Testing</td><td class="price-tag">₹249</td><td class="price-tag">₹449</td><td class="price-tag">₹499</td><td class="price-tag">₹549</td></tr>
+        <tr><td style="font-weight:600; color:var(--gold)">Full Service Package (All Above)</td><td class="price-tag">₹1,999</td><td class="price-tag">₹3,499</td><td class="price-tag">₹3,899</td><td class="price-tag">₹4,299</td></tr>
+        <tr><td>Spark Plug Replacement (per piece)</td><td class="price-tag">₹99</td><td class="price-tag">₹199</td><td class="price-tag">₹199</td><td class="price-tag">₹199</td></tr>
+        <tr><td>Air Filter Replacement</td><td class="price-tag">₹99</td><td class="price-tag">₹249</td><td class="price-tag">₹249</td><td class="price-tag">₹249</td></tr>
+        <tr><td>AC Cabin Filter Replacement</td><td><span style="color:var(--muted);font-size:0.8rem">N/A</span></td><td class="price-tag">₹249</td><td class="price-tag">₹299</td><td class="price-tag">₹299</td></tr>
+        <tr><td>Wiper Blade Replacement</td><td class="price-tag">₹49</td><td class="price-tag">₹149</td><td class="price-tag">₹149</td><td class="price-tag">₹149</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted); font-size:0.8rem; margin-top:16px;">* Labour charges shown. Parts cost billed separately at transparent market rates.</p>
+  </div>
+
+  <!-- DRIVER -->
+  <div id="tab-driver" class="tab-content">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--white); margin-bottom:20px; font-weight:500;">Daily Contracts</h3>
+    <table class="pricing-table" style="margin-bottom:32px;">
+      <thead><tr><th>Duration</th><th>Hatchback</th><th>Sedan / SUV</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>5 Hours (Minimum)</td><td class="price-tag">₹450</td><td class="price-tag">₹500</td><td><span class="price-small">City use only. Fuel by customer.</span></td></tr>
+        <tr><td>Overtime (per hour after 5h)</td><td class="price-tag" colspan="2">₹70 / hour</td><td></td></tr>
+        <tr><td>Night Charge (10 PM – 11 PM)</td><td class="price-tag" colspan="2">+ ₹50</td><td></td></tr>
+        <tr><td>Night Charge (11 PM – 12 AM)</td><td class="price-tag" colspan="2">+ ₹100</td><td></td></tr>
+        <tr><td>Outstation Surcharge (per day)</td><td class="price-tag" colspan="2">+ ₹200</td><td><span class="price-small">Food & stay by customer</span></td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--white); margin-bottom:20px; font-weight:500;">Monthly Contracts</h3>
+    <table class="pricing-table">
+      <thead><tr><th>Package</th><th>Monthly Rate</th><th>Duty Days</th><th>Overtime</th></tr></thead>
+      <tbody>
+        <tr><td>8-Hour Package</td><td class="price-tag">₹14,000 – ₹16,000</td><td>26 days</td><td>₹70/hr after 8h</td></tr>
+        <tr><td>9-Hour Package</td><td class="price-tag">₹15,500 – ₹17,500</td><td>26 days</td><td>₹70/hr after 9h</td></tr>
+        <tr><td>10-Hour Package</td><td class="price-tag">₹17,000 – ₹19,000</td><td>26 days</td><td>₹70/hr after 10h</td></tr>
+        <tr><td>12-Hour Package</td><td class="price-tag">₹20,000 – ₹22,000</td><td>26 days</td><td>₹70/hr after 12h</td></tr>
+        <tr><td>14-Hour Package</td><td class="price-tag">₹23,000 – ₹25,000</td><td>26 days</td><td>₹70/hr after 14h</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:20px; padding:20px 24px; background:rgba(201,168,76,0.06); border:1px solid var(--border); border-radius:2px;">
+      <p style="font-size:0.85rem; color:var(--muted);">✅ <strong style="color:var(--gold);">Backup Driver Guarantee</strong> — If your assigned driver is absent, GadiWalah provides an immediate replacement at no extra cost.</p>
+    </div>
+  </div>
+
+  <!-- RENTAL -->
+  <div id="tab-rental" class="tab-content">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--white); margin-bottom:20px; font-weight:500;">Self-Drive Rental</h3>
+    <table class="pricing-table" style="margin-bottom:32px;">
+      <thead><tr><th>Vehicle Segment</th><th>Daily Rate</th><th>Included KM</th><th>Excess KM</th><th>Security Deposit</th></tr></thead>
+      <tbody>
+        <tr><td>Hatchback (Alto, Celerio)</td><td class="price-tag">₹1,200 – ₹1,600</td><td>240 km</td><td>₹5–₹7/km</td><td>₹3,000</td></tr>
+        <tr><td>Compact Sedan / Hatchback (Swift, i20)</td><td class="price-tag">₹1,800 – ₹2,400</td><td>240 km</td><td>₹7–₹9/km</td><td>₹4,000</td></tr>
+        <tr><td>Compact SUV / Premium Sedan (Creta, City)</td><td class="price-tag">₹2,500 – ₹3,500</td><td>240 km</td><td>₹10–₹12/km</td><td>₹5,000</td></tr>
+        <tr><td>Premium SUV / MPV (Scorpio, Innova)</td><td class="price-tag">₹4,000 – ₹6,500</td><td>240 km</td><td>₹13–₹15/km</td><td>₹7,000–₹10,000</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--white); margin-bottom:20px; font-weight:500;">Chauffeur-Driven Rental</h3>
+    <table class="pricing-table">
+      <thead><tr><th>Vehicle</th><th>Base Slab</th><th>Rate</th><th>Extra Time</th><th>Extra KM</th></tr></thead>
+      <tbody>
+        <tr><td>Hatchback</td><td>10h / 100km</td><td class="price-tag">₹2,500 – ₹3,200</td><td>₹250/hr</td><td>₹25/km</td></tr>
+        <tr><td>Sedan</td><td>10h / 100km</td><td class="price-tag">₹3,200 – ₹4,200</td><td>₹300/hr</td><td>₹30/km</td></tr>
+        <tr><td>SUV / MPV</td><td>10h / 100km</td><td class="price-tag">₹4,200 – ₹5,200</td><td>₹420/hr</td><td>₹42/km</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HEALTH CHECK -->
+  <div id="tab-health" class="tab-content">
+    <div class="plans-grid" style="grid-template-columns: repeat(3,1fr); margin-top:0;">
+      <div class="plan-card">
+        <div class="plan-tier">Two-Wheeler</div>
+        <div class="plan-name">Basic Check</div>
+        <div class="plan-duration">20-Point Diagnostic</div>
+        <div class="plan-price">
+          <div class="from">Starting from</div>
+          <div class="amount"><span class="currency">₹</span>799</div>
+        </div>
+        <ul class="plan-features">
+          <li>Engine oil level & quality</li>
+          <li>Fuel line & tank inspection</li>
+          <li>Front & rear brake check</li>
+          <li>Suspension condition</li>
+          <li>Battery voltage test</li>
+          <li>All lights & horn function</li>
+          <li>Tyre pressure & tread depth</li>
+          <li>Digital report provided</li>
+        </ul>
+        <a href="#booking" class="plan-cta">Book Inspection</a>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-badge">Most Popular</span>
+        <div class="plan-tier">Hatchback / Sedan</div>
+        <div class="plan-name">Standard Check</div>
+        <div class="plan-duration">30-Point Diagnostic</div>
+        <div class="plan-price">
+          <div class="from">Starting from</div>
+          <div class="amount"><span class="currency">₹</span>1,499</div>
+        </div>
+        <ul class="plan-features">
+          <li>All 20 basic checks</li>
+          <li>Complete fluid level check</li>
+          <li>Brake disc / drum condition</li>
+          <li>Undercarriage inspection</li>
+          <li>Exhaust system check</li>
+          <li>AC performance test</li>
+          <li>Steering looseness check</li>
+          <li>Interior & door mechanism</li>
+          <li>Road test + digital report</li>
+        </ul>
+        <a href="#booking" class="plan-cta">Book Inspection</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-tier">SUV / MPV / Premium</div>
+        <div class="plan-name">Premium Check</div>
+        <div class="plan-duration">45-Point Diagnostic</div>
+        <div class="plan-price">
+          <div class="from">Starting from</div>
+          <div class="amount"><span class="currency">₹</span>2,499</div>
+        </div>
+        <ul class="plan-features">
+          <li>All 30 standard checks</li>
+          <li>OBD port fault code scan</li>
+          <li>ABS & TPMS sensor check</li>
+          <li>4WD / AWD system check</li>
+          <li>Differential & gearbox fluid</li>
+          <li>Parking sensors & rear camera</li>
+          <li>Electric seat & luxury features</li>
+          <li>Windshield & seal inspection</li>
+          <li>Airbag indicator check</li>
+        </ul>
+        <a href="#booking" class="plan-cta">Book Inspection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SUBSCRIPTION PLANS ══════════ -->
+<section id="plans">
+  <div class="section-label reveal">Membership</div>
+  <h2 class="section-title reveal">Choose Your<br><em>Protection</em> Plan</h2>
+  <p class="reveal" style="color:var(--muted); font-size:0.95rem; margin-top:16px; max-width:560px; line-height:1.7;">Our subscription plans bundle multiple services at significant savings. The longer the plan, the greater the value — and the more complete your coverage.</p>
+
+  <div class="plans-grid reveal">
+    <!-- BRONZE -->
+    <div class="plan-card">
+      <div class="plan-tier">Bronze Plan</div>
+      <div class="plan-name">Gold</div>
+      <div class="plan-duration">3-Month Subscription</div>
+      <div class="plan-price">
+        <div class="from">Bike from</div>
+        <div class="amount"><span class="currency">₹</span>1,299</div>
+        <div class="period">SUV up to ₹3,999</div>
+      </div>
+      <ul class="plan-features">
+        <li>15% off on 1 doorstep service</li>
+        <li>1 complimentary health check</li>
+        <li>1 standard wash — FREE</li>
+        <li>50% off pick-up & drop-off</li>
+        <li>1 free hour with 4-hour driver</li>
+        <li>10% off RSA call-out fee</li>
+        <li>5% off rental cars</li>
+      </ul>
+      <a href="#booking" class="plan-cta">Get Started</a>
+    </div>
+    <!-- SILVER -->
+    <div class="plan-card featured">
+      <span class="plan-badge">Best Value</span>
+      <div class="plan-tier">Silver Plan</div>
+      <div class="plan-name">Platinum</div>
+      <div class="plan-duration">6-Month Subscription</div>
+      <div class="plan-price">
+        <div class="from">Bike from</div>
+        <div class="amount"><span class="currency">₹</span>2,499</div>
+        <div class="period">SUV up to ₹7,999</div>
+      </div>
+      <ul class="plan-features">
+        <li>25% off on doorstep servicing</li>
+        <li>2 health checks included</li>
+        <li>2 standard washes — FREE</li>
+        <li>10% off premium detailing</li>
+        <li>1 pick-up & drop-off FREE</li>
+        <li>2 free hours with driver</li>
+        <li>20% off RSA call-out fee</li>
+        <li>7% off all car rentals</li>
+      </ul>
+      <a href="#booking" class="plan-cta">Get Started</a>
+    </div>
+    <!-- GOLD -->
+    <div class="plan-card">
+      <div class="plan-tier">Gold Plan</div>
+      <div class="plan-name">Diamond</div>
+      <div class="plan-duration">12-Month Subscription</div>
+      <div class="plan-price">
+        <div class="from">Bike from</div>
+        <div class="amount"><span class="currency">₹</span>4,499</div>
+        <div class="period">SUV up to ₹14,999</div>
+      </div>
+      <ul class="plan-features">
+        <li>40% off on 2 doorstep services</li>
+        <li>4 health checks + OBD scan</li>
+        <li>4 standard washes — FREE</li>
+        <li>20% off premium detailing</li>
+        <li>2 pick-up & drop-offs FREE</li>
+        <li>4 free hours with driver</li>
+        <li>1 RSA call-out — FREE</li>
+        <li>10% off all car rentals</li>
+      </ul>
+      <a href="#booking" class="plan-cta">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TECHNOLOGY ══════════ -->
+<section id="tech">
+  <div class="section-label reveal">Technology</div>
+  <h2 class="section-title reveal">Seamless Booking<br>via <em>WhatsApp</em></h2>
+  <div class="tech-grid">
+    <div class="tech-visual reveal">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <span class="chat-label">GadiWalah Support</span>
+          <div class="chat-bubble chat-in" style="animation-delay:0.2s">🙏 Welcome to GadiWalah! Which service do you need today?</div>
+          <div class="chat-bubble chat-out" style="animation-delay:0.6s">Door-step oil change for my Swift</div>
+          <div class="chat-bubble chat-in" style="animation-delay:1.1s">Got it! Please share your location and preferred time slot.</div>
+          <div class="chat-bubble chat-out" style="animation-delay:1.6s">Sector 5, Salt Lake. Tomorrow 9 AM</div>
+          <div class="chat-bubble chat-in" style="animation-delay:2.1s">✅ Confirmed! Technician Rahul will arrive at 9 AM.<br><br>Total: ₹1,699 (incl. parts)<br>Pay via UPI or cash.</div>
+          <div class="chat-bubble chat-in" style="animation-delay:2.6s" style="background:rgba(201,168,76,0.08);">📍 Live tracking link sent. ETA: On time ✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-features">
+      <div class="tech-feat reveal">
+        <div class="tech-feat-icon">💬</div>
+        <div>
+          <h4>WhatsApp-First Booking</h4>
+          <p>No app downloads required. Message us directly on WhatsApp — our smart chatbot collects your details and routes your request to a human agent within seconds.</p>
+        </div>
+      </div>
+      <div class="tech-feat reveal">
+        <div class="tech-feat-icon">📍</div>
+        <div>
+          <h4>Real-Time GPS Tracking</h4>
+          <p>Every technician and driver is GPS-tracked from dispatch to completion. Receive a live tracking link the moment your booking is confirmed.</p>
+        </div>
+      </div>
+      <div class="tech-feat reveal">
+        <div class="tech-feat-icon">📊</div>
+        <div>
+          <h4>Digital Health Reports</h4>
+          <p>After every inspection, receive a comprehensive color-coded report (Red/Yellow/Green) detailing every aspect of your vehicle's condition.</p>
+        </div>
+      </div>
+      <div class="tech-feat reveal">
+        <div class="tech-feat-icon">💳</div>
+        <div>
+          <h4>Instant Digital Payments</h4>
+          <p>Pay via UPI QR code, bank transfer, or cash. Digital invoice delivered to WhatsApp immediately upon service completion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section id="team">
+  <div class="section-label reveal">The Team</div>
+  <h2 class="section-title reveal">The People Behind<br>Every <em>Service</em></h2>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">SM</div>
+      <h4>Sukat Manna</h4>
+      <div class="team-role">Operations Head</div>
+      <p>Oversees all operational functions, strategic planning, quality control, and final approval on valuations and documentation for the entire GadiWalah platform.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">RM</div>
+      <h4>Ruma Manna</h4>
+      <div class="team-role">Customer Relations Head</div>
+      <p>The first voice of GadiWalah — handles all customer inquiries, booking confirmations, pricing discussions, and post-service feedback collection.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">BH</div>
+      <h4>Bubai Haldar</h4>
+      <div class="team-role">Logistics & Driver Head</div>
+      <p>Manages the complete fleet of verified drivers, technician dispatch, partner coordination, and real-time field quality control across all service types.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">AM</div>
+      <h4>Ananda Manna</h4>
+      <div class="team-role">Accounts & Billing</div>
+      <p>Ensures transparent financial operations — invoicing, payment tracking, partner commissions, and comprehensive records for every transaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section id="testimonials">
+  <div class="section-label reveal">Customer Stories</div>
+  <h2 class="section-title reveal">What Our Clients<br>Are <em>Saying</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <span class="quote-mark">"</span>
+      <p>I was skeptical at first, but GadiWalah's technician arrived exactly on time, opened every part in front of me, and finished the oil change in 45 minutes. The digital invoice was in my WhatsApp before he even left. Absolutely stellar service.</p>
+      <div class="t-author">
+        <div class="t-avatar">AK</div>
+        <div>
+          <div class="t-stars">★★★★★</div>
+          <div class="t-name">Arjun Kumar</div>
+          <div class="t-info">Honda City owner · Salt Lake</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <span class="quote-mark">"</span>
+      <p>The monthly driver subscription is an absolute game-changer. I travel a lot and having a verified driver on call — with a backup guarantee — gives me complete peace of mind. Never missed a commitment since I started with them.</p>
+      <div class="t-author">
+        <div class="t-avatar">PS</div>
+        <div>
+          <div class="t-stars">★★★★★</div>
+          <div class="t-name">Priya Sen</div>
+          <div class="t-info">12-hour monthly plan · New Town</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <span class="quote-mark">"</span>
+      <p>My car broke down on EM Bypass at 11 PM. GadiWalah's RSA team answered in under 60 seconds. The recovery vehicle arrived in 38 minutes. They even followed up the next morning to check if everything was sorted. That's rare service.</p>
+      <div class="t-author">
+        <div class="t-avatar">RD</div>
+        <div>
+          <div class="t-stars">★★★★★</div>
+          <div class="t-name">Rohan Das</div>
+          <div class="t-info">RSA customer · EM Bypass</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BOOKING ══════════ -->
+<section id="booking">
+  <div class="booking-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Get in Touch</div>
+      <h3>Book a Service<br><em>Right Now</em></h3>
+      <p>Fill out the form and our team will confirm your booking within 30 minutes — or simply message us directly on WhatsApp for instant assistance.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="c-icon">📱</div>
+          <div>
+            <div class="c-label">WhatsApp / Call</div>
+            <div class="c-val">+91 XXXXX XXXXX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">⏰</div>
+          <div>
+            <div class="c-label">Service Hours</div>
+            <div class="c-val">6:00 AM – 10:00 PM (RSA 24/7)</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Currently Serving</div>
+            <div class="c-val">Kolkata & surrounding areas</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:12px; letter-spacing:0.05em; text-transform:uppercase; font-weight:600;">Accepted Payments</p>
+        <div class="payment-methods">
+          <span class="pay-badge">📲 UPI</span>
+          <span class="pay-badge">🏦 Bank Transfer</span>
+          <span class="pay-badge">💵 Cash</span>
+          <span class="pay-badge">📱 PhonePe</span>
+          <span class="pay-badge">💚 Google Pay</span>
+          <span class="pay-badge">💙 Paytm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form reveal">
+      <div class="form-title">Request a Service</div>
+      <p class="form-sub">We'll confirm within 30 minutes via WhatsApp.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" class="form-control" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select class="form-control">
+          <option value="">Select a service...</option>
+          <option>Premium Washing & Detailing</option>
+          <option>Professional Driver Supply</option>
+          <option>Car Rental</option>
+          <option>Doorstep Servicing</option>
+          <option>Car Health Check</option>
+          <option>Pick-up & Drop-off</option>
+          <option>Emergency Breakdown Assistance</option>
+          <option>Scrap Vehicle Collection</option>
+          <option>Used Car Trading</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vehicle Type</label>
+          <select class="form-control">
+            <option value="">Select vehicle...</option>
+            <option>Bike / Two-Wheeler</option>
+            <option>Hatchback</option>
+            <option>Sedan</option>
+            <option>Compact SUV</option>
+            <option>Full-size SUV / MPV</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date & Time</label>
+          <input type="datetime-local" class="form-control">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Location / Address</label>
+        <input type="text" class="form-control" placeholder="Area, Colony, City">
+      </div>
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea class="form-control" rows="3" placeholder="Describe any specific issues or requirements..." style="resize:vertical;"></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit()">Confirm Booking →</button>
+      <p style="font-size:0.75rem; color:var(--muted); text-align:center; margin-top:14px;">We respect your privacy. Details shared only with your assigned technician.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:0;">
+        <div class="logo-icon">🚗</div>
+        Gadi<span>Walah</span>
+      </a>
+      <p>India's most reliable doorstep automotive service platform — bringing professional car care, verified drivers, and 24/7 roadside assistance directly to you.</p>
+      <p style="margin-top:12px; font-size:0.8rem; font-style:italic; color:var(--gold); opacity:0.7;">"গাড়ি যেখানে, সার্ভিস সেখানে"</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Car Wash & Detailing</a></li>
+        <li><a href="#services">Driver Supply</a></li>
+        <li><a href="#services">Car Rental</a></li>
+        <li><a href="#services">Doorstep Servicing</a></li>
+        <li><a href="#services">Health Check</a></li>
+        <li><a href="#services">RSA Breakdown</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Plans</h5>
+      <ul>
+        <li><a href="#plans">Bronze (3 Months)</a></li>
+        <li><a href="#plans">Silver (6 Months)</a></li>
+        <li><a href="#plans">Gold (12 Months)</a></li>
+        <li><a href="#pricing">Pricing Guide</a></li>
+        <li><a href="#booking">Book a Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#booking">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 GadiWalah. All rights reserved. Kolkata, West Bengal.</div>
+    <div class="footer-tagline">Service Where Your Car Is.</div>
+  </div>
+</footer>
+
+<script>
+  // ── CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateFollower() {
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) *.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button, .service-card, .plan-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      follower.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      follower.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // ── NAV SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // ── TABS ──
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── FORM SUBMIT ──
+  function handleSubmit() {
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = '✅ Booking Received! We\'ll confirm shortly.';
+    btn.style.background = 'rgba(201,168,76,0.2)';
+    btn.style.color = 'var(--gold)';
+    btn.style.border = '1px solid var(--gold)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Confirm Booking →';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.border = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+  // ── CHAT ANIMATION ──
+  const chatBubbles = document.querySelectorAll('.chat-bubble');
+  chatBubbles.forEach((b, i) => {
+    b.style.opacity = '0';
+    b.style.transform = 'translateY(8px)';
+    setTimeout(() => {
+      b.style.transition = 'all 0.5s ease';
+      b.style.opacity = '1';
+      b.style.transform = 'translateY(0)';
+    }, 800 + i * 700);
+  });
+
+  // ── COUNTER ANIMATION ──
+  function animateCounters() {
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const text = el.textContent;
+      if (text.includes('+')) {
+        let n = parseInt(text);
+        let start = 0;
+        const timer = setInterval(() => {
+          start++;
+          el.textContent = start + '+';
+          if (start >= n) clearInterval(timer);
+        }, 80);
+      }
+    });
+  }
+  const heroObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+  });
+  heroObserver.observe(document.querySelector('.hero-stats'));
+
+  // ── SMOOTH ANCHOR ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
